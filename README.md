@@ -1,41 +1,25 @@
-# ARKON CONNECTA
+# ARKON CONNECTA — NetherNet
 
-Windows launcher/helper for testing a Minecraft Bedrock server through the console LAN list using the official NetherNetProxy.
+Local web dashboard for the official NetherNetProxy. The dashboard runs on the PC in the same LAN as the console and announces a compatible Bedrock server in Minecraft's LAN list.
 
-## Important compatibility note
+## Run on Windows 10/11 (64-bit)
+1. Install Node.js 20 or newer.
+2. Extract the ZIP.
+3. Run `setup-proxy.bat` to download the official Windows x64 NetherNetProxy release and verify its SHA256 checksum.
+4. Run `start.bat`, then open http://127.0.0.1:4173.
+5. Enter the server hostname and TCP signaling port, click Test Server, then Start LAN Announcement.
 
-This is NOT a universal Bedrock server converter. NetherNetProxy requires a Bedrock Dedicated Server that supports NetherNet transport. A normal Paper + Geyser server is not made compatible just by running this launcher.
+## Server and network requirements
+- The backend must be Bedrock Dedicated Server with `transport=nethernet`. This does not convert RakNet or a normal Paper + Geyser server.
+- The server must answer at `http(s)://HOST:PORT/v1/join`.
+- The console must be able to reach the server's TCP signaling port and UDP `server-udp-ports` range directly.
+- PC and console must share the same LAN/broadcast domain. UDP 7551 must be available and allowed by Windows Firewall.
+- Some 26.70 clients may require HTTPS with a publicly trusted certificate.
 
-PlayStation compatibility is not confirmed by the upstream project; its documented test coverage is Xbox and Windows PC. The PC and console must be on the same local network.
+## PS5 compatibility
+The upstream project documents tests on Xbox and Windows PC. PlayStation and Switch are not yet tested by the upstream authors. Therefore PS5 operation cannot be guaranteed without a real console test. The dashboard's server test checks the server endpoint, not the PS5 connection.
 
-## Requirements
+## Privacy
+The dashboard binds only to `127.0.0.1`. It does not ask for Microsoft credentials. After joining, the console connects directly to the server.
 
-- Windows 10/11, 64-bit
-- PowerShell and Windows built-in tools
-- PC and console on the same LAN / Wi-Fi (not guest Wi-Fi or isolated networks)
-- UDP port 7551 available on the PC
-- Target server must expose the NetherNet signaling endpoint /v1/join and its UDP game ports must be reachable directly by the console
-
-## Start
-
-1. Download this repository (Code -> Download ZIP) and extract it.
-2. Double-click START_ARKON_CONNECTA.bat.
-3. Enter the server hostname/IP and TCP signaling port.
-4. The launcher checks compatibility before starting the proxy.
-5. Open Minecraft on the console and check the LAN games list.
-
-The launcher downloads the official Windows release from the upstream NetherNetProxy GitHub Releases page and checks the archive against the published SHA256SUMS file before extracting it.
-
-## Troubleshooting
-
-- HTTP 404 / check failed: the server probably does not offer NetherNet at /v1/join.
-- Server appears in LAN but joining fails: verify the server TCP signaling port and UDP game-port range are reachable directly from the console.
-- No LAN entry: make sure PC and console share the same broadcast network and Windows Firewall allows the proxy UDP traffic.
-- Do not use this with a Paper + Geyser server unless that backend has separately been configured to provide the required NetherNet transport.
-
-## Upstream
-
-- https://github.com/FlowLabsWorks/NetherNetProxy
-- https://github.com/FlowLabsWorks/NetherNetProxy/releases
-
-This repository is a launcher/helper, not a fork of the proxy. It does not request or store Microsoft account passwords.
+Upstream: https://github.com/FlowLabsWorks/NetherNetProxy
